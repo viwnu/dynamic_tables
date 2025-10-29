@@ -7,6 +7,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { TypeOrmConfigService } from './db';
 import { ManagersModule } from './features/managers/managers.module';
 import { LoggerModule } from '@app/logger';
+import { JournalTypesModule } from './features/journal_types/journal_types.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { LoggerModule } from '@app/logger';
     ArticlesModule,
     ManagersModule,
     LoggerModule,
+    JournalTypesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
