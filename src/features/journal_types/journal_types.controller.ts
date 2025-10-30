@@ -1,8 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
 import { ApiDoc } from '@app/api-doc';
 import { ApiDocExceptions } from '@app/api-doc/responses';
 import { JournalTypesService } from './journal_types.service';
-import { CreateJournalTypeDto, FindJournalTypesDto, JournalTypeFindAllResponseDTO, UpdateJournalTypeDto } from './dto';
+import { CreateJournalTypeDto, JournalTypeFindAllResponseDTO, JournalTypeResponseDto, UpdateJournalTypeDto } from './dto';
 
 @Controller('journal-types')
 export class JournalTypesController {
@@ -15,11 +15,7 @@ export class JournalTypesController {
   })
   @Post()
   async create(@Body() createJournalTypeDto: CreateJournalTypeDto): Promise<void> {
-    await this.journalTypeService.create(
-      createJournalTypeDto.name,
-      createJournalTypeDto.description,
-      createJournalTypeDto.fields,
-    );
+    await this.journalTypeService.create(createJournalTypeDto);
   }
 
   // ✅ Получить все типы журналов
@@ -31,8 +27,7 @@ export class JournalTypesController {
     ],
   })
   @Get()
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  async findAll(@Query() dto: FindJournalTypesDto): Promise<JournalTypeFindAllResponseDTO> {
+  async findAll(): Promise<JournalTypeFindAllResponseDTO> {
     const data = await this.journalTypeService.findAll();
     return { data };
   }
@@ -43,7 +38,7 @@ export class JournalTypesController {
     responses: [{ status: 200, description: 'Journal type details' }, ApiDocExceptions.notFound],
   })
   @Get(':id')
-  async findOne(@Param('id') id: number): Promise<JournalTypeFindAllResponseDTO['data'][0]> {
+  async findOne(@Param('id') id: number): Promise<JournalTypeResponseDto> {
     return await this.journalTypeService.findOne(id);
   }
 
@@ -57,16 +52,8 @@ export class JournalTypesController {
     ],
   })
   @Patch(':id')
-  async update(
-    @Param('id') id: number,
-    @Body() updateJournalTypeDto: UpdateJournalTypeDto,
-  ): Promise<JournalTypeFindAllResponseDTO['data'][0]> {
-    return await this.journalTypeService.update(
-      id,
-      updateJournalTypeDto.name,
-      updateJournalTypeDto.description,
-      updateJournalTypeDto.fields,
-    );
+  async update(@Param('id') id: number, @Body() updateJournalTypeDto: UpdateJournalTypeDto): Promise<JournalTypeResponseDto> {
+    return await this.journalTypeService.update(id, updateJournalTypeDto);
   }
 
   // ✅ Удалить тип журнала (soft delete)

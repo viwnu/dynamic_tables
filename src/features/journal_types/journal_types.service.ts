@@ -3,13 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { JournalField } from 'src/db/entities/journal_fields';
 import { JournalType } from 'src/db/entities/journal_types';
 import { Not, Repository } from 'typeorm';
-
-interface JournalFieldInput {
-  fieldName: string;
-  fieldType: 'number' | 'string' | 'long_string' | 'boolean' | 'enum' | 'date' | 'timestamp';
-  isRequired?: boolean;
-  description?: string;
-}
+import { CreateJournalTypeDto, UpdateJournalTypeDto } from './dto';
 
 @Injectable()
 export class JournalTypesService {
@@ -45,11 +39,7 @@ export class JournalTypesService {
   }
 
   // ✅ Создать тип журнала с полями
-  async create(
-    name: string,
-    description?: string,
-    fields: JournalFieldInput[] = [],
-  ): Promise<JournalType & { journalFields: JournalField[] }> {
+  async create({ name, description, fields }: CreateJournalTypeDto): Promise<JournalType & { journalFields: JournalField[] }> {
     // Проверка дубликата имени
     const existing = await this.journalTypeRepository.findOne({
       where: { name, deletedAt: null },
@@ -74,9 +64,7 @@ export class JournalTypesService {
 
   async update(
     id: number,
-    name?: string,
-    description?: string,
-    fields?: JournalFieldInput[],
+    { description, name, fields }: UpdateJournalTypeDto,
   ): Promise<JournalType & { journalFields: JournalField[] }> {
     const type = await this.journalTypeRepository.findOne({
       where: { id, deletedAt: null },
