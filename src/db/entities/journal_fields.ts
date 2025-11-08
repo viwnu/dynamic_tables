@@ -1,5 +1,6 @@
 import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn } from 'typeorm';
 import { JournalType } from './journal_types';
+import { FIELD_TYPE } from 'src/types/field.type';
 
 @Entity('journal_fields')
 export class JournalField {
@@ -16,9 +17,9 @@ export class JournalField {
   @Column({
     type: 'text',
     nullable: false,
-    enum: ['number', 'string', 'long_string', 'boolean', 'enum', 'date', 'timestamp'],
+    enum: FIELD_TYPE,
   })
-  fieldType: string;
+  fieldType: FIELD_TYPE;
 
   @Column({ type: 'boolean', nullable: false, default: false })
   isRequired: boolean;

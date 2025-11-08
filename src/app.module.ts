@@ -8,6 +8,7 @@ import { TypeOrmConfigService } from './db';
 import { ManagersModule } from './features/managers/managers.module';
 import { LoggerModule } from '@app/logger';
 import { JournalTypesModule } from './features/journal_types/journal_types.module';
+import { JournalEntriesModule } from './features/journal_entries/journal_entries.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { JournalTypesModule } from './features/journal_types/journal_types.modul
     ManagersModule,
     LoggerModule,
     JournalTypesModule,
+    JournalEntriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

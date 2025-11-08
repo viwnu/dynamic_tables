@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsString, IsOptional, IsEnum, IsDefined, Length, IsBoolean } from 'class-validator';
+import { FIELD_TYPE } from 'src/types';
 
 export class JournalFieldInput {
   @ApiProperty({
@@ -19,8 +20,8 @@ export class JournalFieldInput {
     description: 'Тип данных поля',
   })
   @IsDefined()
-  @IsEnum(['number', 'string', 'long_string', 'boolean', 'enum', 'date', 'timestamp'])
-  fieldType: 'number' | 'string' | 'long_string' | 'boolean' | 'enum' | 'date' | 'timestamp';
+  @IsEnum(FIELD_TYPE)
+  fieldType: FIELD_TYPE;
 
   @ApiProperty({
     type: 'boolean',

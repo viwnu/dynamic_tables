@@ -1,4 +1,4 @@
-import { Entity, Column, ManyToOne, PrimaryColumn } from 'typeorm';
+import { Entity, Column, ManyToOne, PrimaryColumn, DeleteDateColumn } from 'typeorm';
 import { JournalEntry } from './journal_entries';
 import { JournalField } from './journal_fields';
 
@@ -13,9 +13,12 @@ export class JournalLongStringValue {
   @Column({ type: 'text', nullable: false })
   value: string;
 
-  @ManyToOne(() => JournalEntry)
+  @DeleteDateColumn()
+  deletedAt: Date | null;
+
+  @ManyToOne(() => JournalEntry, (entry) => entry.longStringValues, { onDelete: 'CASCADE' })
   journalEntry: JournalEntry;
 
-  @ManyToOne(() => JournalField)
+  @ManyToOne(() => JournalField, { onDelete: 'CASCADE' })
   journalField: JournalField;
 }

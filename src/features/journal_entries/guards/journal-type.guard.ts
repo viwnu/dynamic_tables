@@ -1,50 +1,40 @@
-import { Injectable, ExecutionContext } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException, CanActivate, ExecutionContext } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { JournalType } from 'src/db/entities/journal_types';
-import { BaseJournalTypeGuard } from './base-journal-type.guard';
+import { Request } from 'express';
 
 @Injectable()
-export class JournalTypeGuard extends BaseJournalTypeGuard {
+export class JournalTypeGuard implements CanActivate {
   constructor(
     @InjectRepository(JournalType)
-    journalTypeRepository: Repository<JournalType>,
-    // Add your own injectable dependencies here in the future
-  ) {
-    super(journalTypeRepository);
-  }
+    private readonly repo: Repository<JournalType>,
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const req = context.switchToHttp().getRequest();
-
-    const journalType = await this.resolveJournalType(context, { withFields: true });
-
-    // Ensure body.fields exists and is an array
-    if (!req.body) req.body = {};
-    if (!Array.isArray(req.body.fields)) req.body.fields = [];
-
-    const incoming: any[] = Array.isArray(req.body.fields) ? req.body.fields : [];
-    const normalized: any[] = [];
-
-    for (const { id, ...meta } of journalType.journalFields) {
-      const provided = incoming.find((x) => x && Number(x.journalFieldId) === id);
-
-      if (provided) {
-        normalized.push({ ...provided, ...meta });
-        continue;
-      }
-
-      if (meta.isRequired) {
-        normalized.push({
-          journalFieldId: id,
-          value: undefined,
-          ...meta,
-        });
-      }
-    }
-
-    req.body.fields = normalized;
+    req.body.journalType = await this.getJournalType(req);
 
     return true;
+  }
+
+  async getJournalType(req: Request): Promise<JournalType> {
+    const rawId = req.query?.journalTypeId ?? req.body?.journalTypeId;
+    const journalTypeId = rawId !== undefined ? Number(rawId) : undefined;
+
+    if (!journalTypeId || Number.isNaN(journalTypeId)) {
+      throw new BadRequestException('journalTypeId is required (query or body)');
+    }
+
+    const journalType = await this.repo.findOne({
+      where: { id: journalTypeId, deletedAt: null },
+      relations: ['journalFields'],
+    });
+
+    if (!journalType) {
+      throw new NotFoundException(`JournalType with id ${journalTypeId} not found`);
+    }
+
+    return journalType;
   }
 }

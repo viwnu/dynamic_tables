@@ -2,6 +2,7 @@ import { ClassSerializerContextOptions } from '@nestjs/common';
 import { ApiProperty } from '@nestjs/swagger';
 import { Expose } from 'class-transformer';
 import { JournalField } from 'src/db/entities/journal_fields';
+import { FIELD_TYPE } from 'src/types/field.type';
 
 export class JournalFieldResponseDto implements Omit<JournalField, 'deletedAt' | 'journalType'> {
   @ApiProperty({ type: 'number', example: 1, description: 'The unique journal field id' })
@@ -14,7 +15,7 @@ export class JournalFieldResponseDto implements Omit<JournalField, 'deletedAt' |
 
   @ApiProperty({ type: 'string', example: 'string', description: 'Type of the journal field (string, number, date, etc.)' })
   @Expose()
-  fieldType: string;
+  fieldType: FIELD_TYPE;
 
   @ApiProperty({ type: 'boolean', example: true, description: 'Whether the field is required' })
   @Expose()
