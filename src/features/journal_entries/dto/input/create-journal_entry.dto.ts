@@ -12,7 +12,17 @@ export class CreateJournalEntryDto {
   journalTypeId: number;
 
   @ApiProperty({
-    type: [JournalEntryFieldInput],
+    type: 'array',
+    items: {
+      type: 'object',
+      properties: {
+        journalFieldId: { type: 'number', example: 1, description: 'ID of the journal field (from journal type)' },
+        value: {
+          example: '10000',
+          description: 'Value for the field (validated according to fieldType)',
+        },
+      },
+    },
     description: 'Array of field values for the entry',
   })
   @IsDefined()

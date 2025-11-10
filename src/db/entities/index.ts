@@ -1,6 +1,3 @@
-import { UserIdentityEntity } from '@app/auth/db';
-import { ArticleEntity } from './articles';
-import { ManagerEntity } from './managers';
 import { JournalType } from './journal_types';
 import { JournalEntry } from './journal_entries';
 import { JournalField } from './journal_fields';
@@ -12,13 +9,18 @@ import { JournalNumberValue } from './journal_number_values';
 import { JournalStringValue } from './journal_string_values';
 import { JournalTimestampValue } from './journal_timestamp_values';
 
-export * from './articles';
-export * from './managers';
+export * from './journal_boolean_values';
+export * from './journal_date_values';
+export * from './journal_entries';
+export * from './journal_enum_values';
+export * from './journal_fields';
+export * from './journal_long_string_values';
+export * from './journal_number_values';
+export * from './journal_string_values';
+export * from './journal_timestamp_values';
+export * from './journal_types';
 
 export const ENTITIES = [
-  UserIdentityEntity,
-  ArticleEntity,
-  ManagerEntity,
   JournalType,
   JournalEntry,
   JournalField,

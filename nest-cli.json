@@ -16,15 +16,6 @@
         "tsConfigPath": "libs/shared/api-doc/tsconfig.lib.json"
       }
     },
-    "auth": {
-      "type": "library",
-      "root": "libs/shared/auth",
-      "entryFile": "index",
-      "sourceRoot": "libs/shared/auth/src",
-      "compilerOptions": {
-        "tsConfigPath": "libs/shared/auth/tsconfig.lib.json"
-      }
-    },
     "serializer": {
       "type": "library",
       "root": "libs/shared/serializer",
@@ -32,15 +23,6 @@
       "sourceRoot": "libs/shared/serializer/src",
       "compilerOptions": {
         "tsConfigPath": "libs/shared/serializer/tsconfig.lib.json"
-      }
-    },
-    "decorators": {
-      "type": "library",
-      "root": "libs/shared/decorators",
-      "entryFile": "index",
-      "sourceRoot": "libs/shared/decorators/src",
-      "compilerOptions": {
-        "tsConfigPath": "libs/shared/decorators/tsconfig.lib.json"
       }
     },
     "logger": {
