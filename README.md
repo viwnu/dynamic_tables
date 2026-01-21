@@ -1,6 +1,6 @@
 ## Description
 
-[TTT app](https://github.com/viwnu/dynamic_tables)
+[Dynamic tables app](https://github.com/viwnu/dynamic_tables)
 This is a proof of concept where a user can create tables with a changing number and types of columns.
 
 ## Web UI
