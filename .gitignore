@@ -37,3 +37,4 @@ lerna-debug.log*
 # Environment
 .env.development
 .env.production
+/static/env.js
